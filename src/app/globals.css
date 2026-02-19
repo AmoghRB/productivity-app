@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global design tokens used across components. */
+:root {
+  --bg: #f4f4f2;
+  --fg: #0f1115;
+  --muted: #6b7280;
+  --panel: #ffffff;
+  --border: #e6e1da;
+  --accent: #2b4cff;
+  --accent-soft: #e7edff;
+}
+
+/* Shared scrollbar treatment for a cleaner look. */
+* {
+  scrollbar-color: #c9c4bc transparent;
+  scrollbar-width: thin;
+}
+
+/* Base page background, text color, and body typography. */
+body {
+  background: radial-gradient(1200px 800px at 10% -10%, #ffffff 0%, #f4f4f2 50%, #efece7 100%);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Heading font stack for stronger visual hierarchy. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Sidebar glassmorphism style. */
+.app-shell {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(244, 244, 242, 0.7) 100%);
+  backdrop-filter: blur(8px);
+}
+
+/* Reusable card surface style. */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px -30px rgba(15, 17, 21, 0.4);
+}
+
+/* Small panel style used for compact content rows. */
+.chip {
+  border: 1px solid var(--border);
+  background: #faf9f7;
+}
+
+/* FullCalendar toolbar title styles. */
+.fc .fc-toolbar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* FullCalendar button defaults aligned with app theme. */
+.fc .fc-button {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  box-shadow: none;
+}
+
+/* Active calendar view button state. */
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Calendar event base shape. */
+.fc .fc-event {
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+/* 🔥 IMPORTANT - Understand this
+   Task-generated calendar events are visually distinct from standalone events. */
+.fc .event-task {
+  background: var(--accent-soft);
+  border-color: #b8c4ff;
+  color: #1a2d80;
+}
+
+/* 🧪 TRY EDITING THIS
+   Tweak root color variables above to re-theme the full app quickly. */
+
+/* File summary:
+   - Responsible for global Tailwind layers, theme tokens, and shared visual primitives.
+   - Deeply understand root CSS variables and FullCalendar overrides because they affect most screens. */
